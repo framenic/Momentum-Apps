@@ -33,7 +33,7 @@ int lri = 0;
 
 #define MAX_EFFECT 1
 
-const GpioPin* const pin_back = &gpio_button_back;
+const GpioPin* const pin_back = &gpio_button_IRQ;
 
 static void my_draw_callback(Canvas* canvas, void* context) {
     UNUSED(context);

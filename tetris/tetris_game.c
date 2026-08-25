@@ -513,7 +513,7 @@ int32_t tetris_game_app() {
         memcpy(newPiece, &tetris_state->currPiece, sizeof(tetris_state->currPiece));
         bool wasDownMove = false;
 
-        if(!furi_hal_gpio_read(&gpio_button_right)) {
+        if(!furi_hal_gpio_read(&gpio_button_IRQ)) {
             if(downRepeatCounter > 3) {
                 for(int i = 0; i < 4; i++) {
                     newPiece->p[i].y += 1;
@@ -585,7 +585,7 @@ int32_t tetris_game_app() {
             } else if(event.type == EventTypeTick) {
                 // TODO: This is inverted.  it returns true when the button is not pressed.
                 // see macro in input.c and do that
-                if(furi_hal_gpio_read(&gpio_button_right)) {
+                if(furi_hal_gpio_read(&gpio_button_IRQ)) {
                     for(int i = 0; i < 4; i++) {
                         newPiece->p[i].y += 1;
                     }

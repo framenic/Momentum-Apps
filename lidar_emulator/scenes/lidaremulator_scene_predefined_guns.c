@@ -82,7 +82,7 @@ bool lidaremulator_scene_predefined_guns_view_on_event(InputEvent* event, void* 
         furi_hal_light_set(LightBlue,255);
 
         const GpioPin* const pin_led = &gpio_infrared_tx;
-        const GpioPin* const pin_ok = &gpio_button_ok;
+        const GpioPin* const pin_ok = &gpio_button_IRQ;
 
         timing = guns[idx].timing-1;
         furi_hal_gpio_init(pin_led, GpioModeOutputPushPull, GpioPullNo, GpioSpeedVeryHigh);
